@@ -1,0 +1,22 @@
+const display = document.getElementById("dis");
+document.querySelectorAll(".btn").forEach(button => {
+    button.addEventListener("click", () => {
+        display.value += button.value;
+    });
+});
+
+document.querySelector(".eq").addEventListener("click", () => {
+    try {
+        display.value = eval(display.value);
+    } catch {
+        display.value = "Error";
+    }
+});
+
+document.querySelector(".ac").addEventListener("click", () => {
+    display.value = "";
+});
+
+document.querySelector(".dl").addEventListener("click", () => {
+    display.value = display.value.slice(0, -1);
+});
