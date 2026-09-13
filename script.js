@@ -1,7 +1,11 @@
 const display = document.getElementById("dis");
 document.querySelectorAll(".btn").forEach(button => {
     button.addEventListener("click", () => {
-        display.value += button.value;
+        if (display.value === "0") {
+            display.value = button.value;
+        } else {
+            display.value += button.value;
+        }
     });
 });
 
@@ -14,13 +18,13 @@ document.querySelector(".eq").addEventListener("click", () => {
 });
 
 document.querySelector(".ac").addEventListener("click", () => {
-    display.value = "";
+    display.value = "0";
 });
 
 document.querySelector(".dl").addEventListener("click", () => {
     display.value = display.value.slice(0, -1);
     
-});
 if(display.value ==""){
-    display.value=0
+    display.value="0"
 }
+});
